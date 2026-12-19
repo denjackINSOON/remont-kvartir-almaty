@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алматы. Ремонт Квартир. - Мастерская отделки под ключ</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --border: #e2e8f0;
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 12px; z-index: 50; margin: 12px 20px 0;
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+    .nav-info { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-phone { font-weight: 600; color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 14px; font-weight: 600; font-size: 15px;
+      cursor: pointer; border: none; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-light { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-light:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+    /* Hero */
+    .hero { padding: 56px 0 40px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font-size: 13px; color: var(--muted); margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 540px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-cards { display: grid; gap: 14px; }
+    .mini-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .mini-card strong { display: block; font-size: 18px; margin-bottom: 4px; color: var(--text); }
+    .mini-card span { font-size: 14px; color: var(--muted); }
+
+    /* Stats bar */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 16px 0 64px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; text-align: center; }
+    .stat b { display: block; font-size: 20px; color: var(--primary-dark); }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); margin-bottom: 8px; }
+    .section-title { font-size: clamp(26px, 3.5vw, 36px); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); max-width: 620px; margin-bottom: 28px; }
+
+    /* Cards Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Steps */
+    .step-num { font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 800px; }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .faq-q {
+      width: 100%; background: none; border: none; padding: 18px 20px;
+      text-align: left; font-size: 16px; font-weight: 600; color: var(--text);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .faq-a { display: none; padding: 0 20px 18px; font-size: 14.5px; color: var(--muted); }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Contact / CTA */
+    .cta-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 36px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
+    }
+    .form-row { display: grid; gap: 12px; }
+    input, textarea {
+      width: 100%; padding: 13px 16px; border: 1px solid var(--border); border-radius: 12px;
+      font-size: 15px; font-family: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+
+    /* Footer */
+    footer { padding: 36px 0 48px; color: var(--muted); font-size: 13.5px; text-align: center; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      background: #22c55e; color: #fff; padding: 13px 18px; border-radius: 999px;
+      font-weight: 600; font-size: 14px; box-shadow: 0 10px 24px rgba(34,197,94,0.35);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .grid-2, .cta-box { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-info { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo"><span class="logo-dot"></span> Алматы. Ремонт Квартир.</div>
+      <div class="nav-info">
+        <!-- номер телефона -->
+        <a class="nav-phone" href="tel+7-777-52-999-81">+7(777)52-999-81</a>
+        <span>ПН–СБ: 09:00–20:00</span>
+      </div>
+      <a href="#contact" class="btn btn-primary">Обсудить задачу</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">Мастерская отделки • Алматы и пригород</div>
+          <h1>Ремонт квартир <span>под ключ</span> с опытом более 25 лет</h1>
+          <p>Полный цикл работ: от демонтажа и инженерии до декоративной штукатурки и крупноформатного керамогранита. Прозрачная смета до начала работ.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Запросить смету</a>
+            <a href="#steps" class="btn btn-light">Как проходит работа</a>
+          </div>
+        </div>
+        <div class="hero-cards">
+          <div class="mini-card">
+            <strong>25+ лет опыта</strong>
+            <span>Личный контроль каждого этапа — без случайных бригад</span>
+          </div>
+          <div class="mini-card">
+            <strong>Чёткая смета</strong>
+            <span>Понятный расчёт работ и черновых материалов без скрытых доплат</span>
+          </div>
+          <div class="mini-card">
+            <strong>Полный цикл</strong>
+            <span>Электрика, сантехника, звукоизоляция, отделка и свет в одних руках</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b>25+ лет</b><span>В строительстве и отделке</span></div>
+      <div class="stat"><b>По этапам</b><span>Оплата по факту выполнения</span></div>
+      <div class="stat"><b>Алматы</b><span>Выезд на объект для замера</span></div>
+      <div class="stat"><b>Под ключ</b><span>От черновых работ до сдачи</span></div>
+    </div>
+
+    <section id="services">
+      <div class="eyebrow">Услуги</div>
+      <h2 class="section-title">Основные направления работ</h2>
+      <p class="section-sub">Выполняем как комплексный ремонт квартир и домов, так и отдельные инженерные и отделочные задачи.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Электромонтаж</h3>
+          <p>Сборка щитов, разводка кабеля, проходные выключатели, встроенное и линейное освещение.</p>
+        </div>
+        <div class="card">
+          <h3>Сантехника и вентиляция</h3>
+          <p>Разводка воды и канализации, коллекторные узлы, установка инсталляций, вытяжные решения.</p>
+        </div>
+        <div class="card">
+          <h3>Звукоизоляция</h3>
+          <p>Профессиональная шумоизоляция стен и потолков для комфортного проживания в новостройках и старом фонде.</p>
+        </div>
+        <div class="card">
+          <h3>Плиточные работы</h3>
+          <p>Укладка крупноформатного керамогранита, запил под 45°, эпоксидная затирка и герметизация.</p>
+        </div>
+        <div class="card">
+          <h3>Стены и потолки</h3>
+          <p>Выравнивание, малярные работы, декоративная штукатурка, натяжные потолки, откосы ПВХ.</p>
+        </div>
+        <div class="card">
+          <h3>Полы и комплектация</h3>
+          <p>Выравнивание пола, укладка покрытий, составление сметы и помощь в подборе и закупке материалов.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps">
+      <div class="eyebrow">Просто и прозрачно</div>
+      <h2 class="section-title">Как проходит ремонт</h2>
+      <p class="section-sub">Четыре понятных этапа без хаоса и неожиданных расходов.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="step-num">01</div>
+          <h3>Заявка и консультация</h3>
+          <p>Обсуждаем объект, задачи и ориентировочные сроки по телефону или в WhatsApp.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">02</div>
+          <h3>Выезд и смета</h3>
+          <p>Осмотр квартиры в Алматы, замеры и составление подробной сметы с разбивкой по этапам.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">03</div>
+          <h3>Договор и старт</h3>
+          <p>Фиксируем объём работ, график и порядок поэтапной оплаты. Помогаем с закупкой материалов.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">04</div>
+          <h3>Выполнение и сдача</h3>
+          <p>Поэтапно сдаём работы с чистой уборкой после себя и передаём готовый объект.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="eyebrow">Вопросы и ответы</div>
+      <h2 class="section-title">Частые вопросы перед стартом</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Как рассчитывается стоимость ремонта? <span>+</span></button>
+          <div class="faq-a">Цена формируется после осмотра объекта и замеров. В смете расписан каждый вид работ — без «общих сумм с потолка».</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Кто занимается закупкой черновых материалов? <span>+</span></button>
+          <div class="faq-a">Можем взять закупку и логистику на себя либо согласовать список, чтобы вы приобрели материалы самостоятельно.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Как происходит оплата? <span>+</span></button>
+          <div class="faq-a">Оплата идёт поэтапно — по факту выполнения и приёмки согласованного объёма работ.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="cta-box">
+        <div>
+          <div class="eyebrow">Связаться</div>
+          <h2 class="section-title">Обсудить ремонт вашей квартиры</h2>
+          <p class="section-sub" style="margin-bottom: 16px;">Оставьте контакт — перезвоним или напишем в WhatsApp, чтобы уточнить детали и согласовать удобное время осмотра.</p>
+          <!--->
+          <a href="https://wa.me/77775299981" class="btn btn-light">Написать в WhatsApp</a>
+        </div>
+        <form class="form-row" id="leadForm">
+          <input type="text" placeholder="Ваше имя" required />
+          <input type="tel" placeholder="+7 (7__) ___-__-__" required />
+          <textarea rows="3" placeholder="Кратко о задаче (площадь, район, ЖК, тип ремонта)"></textarea>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <span id="formStatus" style="font-size:13px; color:#16a34a;"></span>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Алматы. Ремонт Квартир. (REMONOLOG) • Мастерская отделки • Все права защищены
+    </div>
+  </footer>
+
+  <!-- -->
+  <a href="https://wa.me/77775299981" class="wa-float">WhatsApp</a>
+
+  <script>
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+        btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+      });
+    });
+
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formStatus').textContent = 'Заявка принята!.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
